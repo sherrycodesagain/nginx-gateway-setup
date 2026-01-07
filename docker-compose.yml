@@ -1,0 +1,37 @@
+# version: '3.8'
+
+# services:
+#   gateway:
+#     image: nginx:1.28.0
+#     container_name: api-gateway
+#     ports:
+#       # - "8979:443"
+#       - "8979:8979"
+#     volumes:
+#       - ./nginx.conf:/etc/nginx/nginx.conf:ro
+#     restart: always
+#     command: ["nginx", "-g", "daemon off;"]
+
+#     # networks:
+#     #   - dokploy-network
+
+# networks:
+#   dokploy-network:
+#     external: true
+
+
+version: '3.8'
+
+services:
+  gateway:
+    build: .
+    container_name: api-gateway-test
+    ports:
+      - "8979:8979"
+    restart: always
+    networks:
+      - dokploy-network
+
+networks:
+  dokploy-network:
+    external: true
